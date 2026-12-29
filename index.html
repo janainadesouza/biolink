@@ -87,8 +87,12 @@ section,section.wrap{padding-top:72px;padding-bottom:72px}
 /* sobre */
 .sobre{position:relative;overflow:hidden;background:var(--argila);color:var(--nanquim)}
 .sobre .wrap{position:relative;z-index:1}
-.logo-fundo{position:absolute;right:-18%;top:50%;width:min(520px,95vw);transform:translateY(-50%);opacity:.08;pointer-events:none}
-.logo-fundo:not([src]){display:none}
+.logo-fundo{position:absolute;right:-12%;top:50%;height:115%;width:auto;transform:translateY(-50%);opacity:.07;pointer-events:none}
+.sobre.padrao{background-image:url(padrao.webp);background-size:700px auto;background-repeat:repeat}
+.sobre.padrao::before{content:"";position:absolute;inset:0;background:var(--argila);opacity:.8}
+.sobre.padrao .logo-fundo{display:none}
+.simb{display:block;height:34px;width:auto;margin:0 auto 22px}
+footer .simb{height:26px;margin-bottom:12px;opacity:.85}
 .sobre .tit h2 em{color:var(--terra)}
 .foto2{width:min(280px,72vw);margin:10px auto 40px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
 .sobre .moldura::after{border-color:rgba(255,255,255,.7)}
@@ -123,6 +127,7 @@ section+section{border-top:1px solid var(--linha)}
 <body>
 
 <header class="top wrap">
+  <img class="simb" src="simbolo.png" alt="Símbolo Janaína Souza">
   <figure class="moldura arco"><img src="retrato.webp" alt="Janaína Souza" width="640" height="798"></figure>
   <h1>Janaína <em>Souza</em></h1>
   <div class="cota">planejamento de interiores</div>
@@ -166,8 +171,8 @@ section+section{border-top:1px solid var(--linha)}
   </div>
 </section>
 
-<section class="sobre">
-  <img class="logo-fundo" alt="" aria-hidden="true">
+<section class="sobre" id="sobre">
+  <img class="logo-fundo" src="simbolo.png" alt="" aria-hidden="true">
   <div class="wrap reveal">
     <div class="tit"><h2>Sobre <em>mim</em></h2></div>
     <p>Sou Técnica em Edificações e estudante de Arquitetura e Urbanismo. Ajudo pessoas a planejar seus ambientes com organização e decisões conscientes.</p>
@@ -182,10 +187,12 @@ section+section{border-top:1px solid var(--linha)}
   <a class="btn linha fim reveal" href="https://wa.me/5571984798611" target="_blank" rel="noopener">Tenho outra dúvida <span class="seta">→</span></a>
 </section>
 
-<footer>© 2027 Janaína Souza | Todos os direitos reservados</footer>
+<footer><img class="simb" src="simbolo.png" alt="" aria-hidden="true">© 2027 Janaína Souza | Todos os direitos reservados</footer>
 
 <script>
 {
+  if (location.hash === "#padrao") document.getElementById("sobre").classList.add("padrao");
+  addEventListener("hashchange", () => document.getElementById("sobre").classList.toggle("padrao", location.hash === "#padrao"));
   const palavras = ["Clareza","Função","Sem desperdício","Decisões conscientes","Planejamento"];
   const grupo = palavras.map(p => `<span>${p}<i></i></span>`).join("");
   document.getElementById("trilho").innerHTML = grupo + grupo + grupo + grupo;
