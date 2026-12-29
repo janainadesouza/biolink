@@ -88,9 +88,6 @@ section,section.wrap{padding-top:72px;padding-bottom:72px}
 .sobre{position:relative;overflow:hidden;background:var(--argila);color:var(--nanquim)}
 .sobre .wrap{position:relative;z-index:1}
 .logo-fundo{position:absolute;right:-12%;top:50%;height:115%;width:auto;transform:translateY(-50%);opacity:.07;pointer-events:none}
-.sobre.padrao{background-image:url(padrao.webp);background-size:700px auto;background-repeat:repeat}
-.sobre.padrao::before{content:"";position:absolute;inset:0;background:var(--argila);opacity:.8}
-.sobre.padrao .logo-fundo{display:none}
 .simb{display:block;height:34px;width:auto;margin:0 auto 22px}
 footer .simb{height:26px;margin-bottom:12px;opacity:.85}
 .sobre .tit h2 em{color:var(--terra)}
@@ -191,8 +188,6 @@ section+section{border-top:1px solid var(--linha)}
 
 <script>
 {
-  if (location.hash === "#padrao") document.getElementById("sobre").classList.add("padrao");
-  addEventListener("hashchange", () => document.getElementById("sobre").classList.toggle("padrao", location.hash === "#padrao"));
   const palavras = ["Clareza","Função","Sem desperdício","Decisões conscientes","Planejamento"];
   const grupo = palavras.map(p => `<span>${p}<i></i></span>`).join("");
   document.getElementById("trilho").innerHTML = grupo + grupo + grupo + grupo;
